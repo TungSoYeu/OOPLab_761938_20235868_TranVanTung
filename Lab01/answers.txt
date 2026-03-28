@@ -1,0 +1,11 @@
+--- ANSWERS FOR LAB 01 ---
+
+Question 1 (Section 6.1): What happens if users choose "Cancel"?
+Answer: 
+When the user clicks the "Cancel" button or closes the dialog window, the method `JOptionPane.showConfirmDialog()` returns an integer value representing `JOptionPane.CANCEL_OPTION` (which is 2) or `JOptionPane.CLOSED_OPTION` (which is -1). 
+In the provided source code, the ternary operator condition `(option == JOptionPane.YES_OPTION)` will evaluate to `false`. As a result, the program will execute the false branch and output: "You've chosen: No".
+
+Question 2 (Section 6.1): How to customize the options to users, e.g. only two options: "Yes" and "No", OR "I do" and "I don't"?
+Answer: 
+To customize the button options, you cannot use `showConfirmDialog()`. Instead, you must use the `JOptionPane.showOptionDialog()` method. 
+You can create an array of Objects (like an array of Strings) containing the custom text you want to display on the buttons, for example: `Object[] customOptions = {"I do", "I don't"};`. Then, pass this array into the `options` parameter of the `showOptionDialog()` method. This will override the default "Yes/No/Cancel" buttons with your custom text.
