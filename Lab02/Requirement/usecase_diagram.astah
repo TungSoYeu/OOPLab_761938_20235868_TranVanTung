@@ -1,0 +1,39 @@
+@startuml
+left to right direction
+actor "Customer" as cust
+actor "Store Manager" as manager
+actor "Card Association System" as bank
+
+rectangle "AIMS System" {
+  usecase "Browse DVDs" as UC_Browse
+  usecase "Search DVDs" as UC_Search
+  usecase "Play DVD Demo" as UC_Play
+  usecase "View DVD Details" as UC_ViewDetail
+  usecase "Add to Cart" as UC_AddCart
+  usecase "View Cart" as UC_ViewCart
+  usecase "Update/Remove Cart Item" as UC_UpdateCart
+  usecase "Sort Cart" as UC_SortCart
+  usecase "Place Order" as UC_PlaceOrder
+  usecase "Pay for Order" as UC_Pay
+  usecase "Login" as UC_Login
+  usecase "Manage Pending Orders" as UC_ManageOrders
+  usecase "Add New DVD" as UC_AddDVD
+  usecase "Remove DVD" as UC_RemoveDVD
+
+  cust --> UC_Browse
+  cust --> UC_Search
+  cust --> UC_Play
+  cust --> UC_ViewDetail
+  cust --> UC_AddCart
+  cust --> UC_ViewCart
+  cust --> UC_UpdateCart
+  cust --> UC_SortCart
+  cust --> UC_PlaceOrder
+  cust --> UC_Pay
+  UC_Pay --> bank
+  manager --> UC_Login
+  manager --> UC_ManageOrders
+  manager --> UC_AddDVD
+  manager --> UC_RemoveDVD
+}
+@enduml

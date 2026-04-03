@@ -1,0 +1,10 @@
+Câu 1 (Mục 10): Java có cho phép tạo 2 constructor cùng nhận 1 tham số String (1 cho title, 1 cho category) không?
+Đáp án: Không. Java nạp chồng phương thức dựa trên số lượng và kiểu dữ liệu của tham số. Cả title và category đều là kiểu String, nên trình biên dịch sẽ báo lỗi trùng lặp chữ ký phương thức (duplicate method signature).
+
+Câu 2 (Mục 14): Giữa việc dùng tham số mảng (array) và đối số tùy biến (varargs), bạn thích cách nào hơn?
+Đáp án: Dùng đối số tùy biến (varargs: DigitalVideoDisc... dvdList) tiện hơn. Nó cho phép truyền trực tiếp danh sách các đối tượng ngăn cách bằng dấu phẩy (vd: add(dvd1, dvd2)) mà không cần phải khởi tạo một mảng rõ ràng trước khi gọi hàm, giúp code ngắn gọn và dễ đọc hơn.
+
+Câu 3 (Mục 15): Tại sao sau khi gọi swap, title không đổi, nhưng gọi changeTitle thì title lại đổi?
+Đáp án: Java luôn truyền tham trị (Pass by Value). 
+- Hàm swap chỉ hoán đổi 2 bản sao địa chỉ bộ nhớ cục bộ bên trong hàm, hoàn toàn không ảnh hưởng đến biến gốc bên ngoài.
+- Hàm changeTitle nhận bản sao địa chỉ nhưng bản sao này vẫn trỏ vào cùng vùng nhớ đối tượng gốc. Lệnh dvd.setTitle() trực tiếp thay đổi dữ liệu nằm tại vùng nhớ đó, nên đối tượng gốc bị thay đổi.
