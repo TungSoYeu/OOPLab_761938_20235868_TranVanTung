@@ -1,0 +1,42 @@
+@startuml
+class Aims {
+  + main(args: String[]): void
+}
+
+class Cart {
+  + MAX_NUMBERS_ORDERED: int = 20 {readOnly}
+  - itemsOrdered: DigitalVideoDisc[]
+  - qtyOrdered: int
+  + addDigitalVideoDisc(disc: DigitalVideoDisc): void
+  + addDigitalVideoDisc(dvdList: DigitalVideoDisc[]): void
+  + addDigitalVideoDisc(dvd1: DigitalVideoDisc, dvd2: DigitalVideoDisc): void
+  + removeDigitalVideoDisc(disc: DigitalVideoDisc): void
+  + totalCost(): float
+  + printCart(): void
+}
+
+class DigitalVideoDisc {
+  - title: String
+  - category: String
+  - director: String
+  - length: int
+  - cost: float
+  - id: int
+  - nbDigitalVideoDiscs: int {static}
+  + DigitalVideoDisc(title: String)
+  + DigitalVideoDisc(category: String, title: String, cost: float)
+  + DigitalVideoDisc(director: String, category: String, title: String, cost: float)
+  + DigitalVideoDisc(title: String, category: String, director: String, length: int, cost: float)
+  + getTitle(): String
+  + getCategory(): String
+  + getDirector(): String
+  + getLength(): int
+  + getCost(): float
+  + getId(): int
+  + setTitle(title: String): void
+}
+
+Aims ..> Cart : uses
+Aims ..> DigitalVideoDisc : uses
+Cart o-- "0..20" DigitalVideoDisc : contains
+@enduml
