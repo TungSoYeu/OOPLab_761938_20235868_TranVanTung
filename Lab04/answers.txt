@@ -1,0 +1,20 @@
+Cau 10: Neu doi tuong truyen vao equals(Object obj) khong phai instance cua Media thi dieu gi xay ra?
+Neu ep kieu truc tiep ma khong kiem tra instanceof, chuong trinh se nem ClassCastException. Vi vay nen kiem tra !(obj instanceof Media) va tra ve false. Hai Media duoc xem la bang nhau khi title bang nhau.
+
+Cau 11: Ket qua cua da hinh voi toString() la gi?
+Khi tao ArrayList<Media> va them Book, DigitalVideoDisc, CompactDisc, bien tham chieu trong vong lap co kieu Media nhung doi tuong that co kieu con. Khi goi media.toString(), Java dung dynamic binding de chon dung phien ban toString() da override trong class con tai runtime. Vi vay moi loai media in ra thong tin rieng cua no.
+
+Cau 12: Neu dung Comparable thay Comparator thi tra loi cac cau hoi nhu the nao?
+Class nen implement Comparable la Media, vi gio Cart quan ly danh sach ArrayList<Media> va can so sanh cac item media trong cart.
+
+compareTo() trong Media co the cai dat mot thu tu mac dinh, vi du sap xep theo title tang dan, neu cung title thi cost giam dan:
+int result = this.getTitle().compareToIgnoreCase(other.getTitle());
+if (result != 0) return result;
+return Float.compare(other.getCost(), this.getCost());
+
+Khong nen dung Comparable neu can hai quy tac sap xep doc lap (title-cost va cost-title) cung luc. Comparable chi bieu dien natural ordering mac dinh cua class. Comparator phu hop hon vi co the tao nhieu comparator khac nhau va truyen vao Collections.sort().
+
+Neu DVD co quy tac rieng: title, roi length giam dan, roi cost, co the viet rieng Comparator<Media> co kiem tra instanceof DigitalVideoDisc de ap dung length cho DVD, hoac tach Comparator<DigitalVideoDisc> cho danh sach DVD. Neu van dung Comparable, can override compareTo trong DigitalVideoDisc nhung cach nay kem linh hoat va de gay hanh vi khong nhat quan khi sap xep danh sach tron nhieu loai Media.
+
+Cau 9: Lop nao la whole/aggregate cua lop khac?
+Cart gom nhieu Media trong itemsOrdered. Store gom nhieu Media trong itemsInStore. CompactDisc gom nhieu Track trong tracks. Book gom danh sach tac gia. Cac constructor cua whole class can khoi tao cac collection nay de tranh NullPointerException khi add/remove phan tu.
