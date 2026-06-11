@@ -1,0 +1,25 @@
+Lab 05 - Answers
+
+1. Painter: draw when mouse down
+De ve duoc ca khi nguoi dung chi bam chuot ma khong keo chuot, trong Painter.fxml dat On Mouse Pressed cung tro den handler drawingAreaMouseDragged. Handler nay da doc toa do event.getX(), event.getY() nen co the dung chung cho ca Mouse Pressed va Mouse Dragged.
+
+2. Painter: eraser
+Eraser duoc cai dat nhu pen nhung dung mau trang trung voi mau canvas va ban kinh lon hon. Hai RadioButton Pen/Eraser dung chung ToggleGroup de chi chon mot cong cu tai mot thoi diem.
+
+3. AIMS Customer GUI
+Store screen hien thi cac Media trong Store bang GridPane va Item.fxml. Customer co the add media vao cart va play DVD/CD. Cart screen hien thi ObservableList cua Cart bang TableView, co filter theo ID/title, play, remove, place order, va total cost tu dong cap nhat khi cart thay doi.
+
+4. What happens when Aims is not updated to catch PlayerException?
+Sau khi Playable.play() khai bao throws PlayerException, PlayerException la checked exception. Neu Aims khong bat bang try-catch hoac khong delegate bang throws, chuong trinh se khong bien dich va bao loi unhandled exception type PlayerException tai cac lenh goi play().
+
+5. PlayerException handling
+DigitalVideoDisc.play() va Track.play() kiem tra length <= 0, in loi bang System.err.println(), roi throw PlayerException. CompactDisc.play() kiem tra tong length cua CD, sau do bat PlayerException tu tung Track va nem lai PlayerException cho CD neu co track khong play duoc.
+
+6. equals() and compareTo() in Media
+Hai media duoc xem la bang nhau khi co cung title va cost. equals() can kiem tra this == obj, instanceof Media de tranh ClassCastException, va Objects.equals() de tranh NullPointerException. Media implement Comparable<Media>; compareTo() sap xep mac dinh theo title, neu trung title thi theo cost.
+
+7. Exception hierarchy tree
+Cay exception tu dinh nghia cua AIMS hien tai:
+Throwable -> Exception -> PlayerException
+
+Runtime exceptions duoc dung de validate du lieu dau vao/cau hinh lap trinh, vi du IllegalArgumentException cho title rong hoac cost am, va IllegalStateException khi khong load duoc FXML.
